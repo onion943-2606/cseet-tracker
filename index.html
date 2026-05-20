@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSEET Tracker | Cosmic Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    
+    <div class="container">
+        <header class="glass-header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>CSEET <span>Tracker</span></h1>
+            </div>
+            <div class="exam-badge">
+                <i class="fas fa-calendar-alt"></i>
+                <span>ICSI CSEET 2025</span>
+            </div>
+        </header>
+
+        <div class="stats-dashboard">
+            <div class="stat-card glass">
+                <i class="fas fa-chart-line"></i>
+                <div class="stat-info">
+                    <h3>Overall Progress</h3>
+                    <div class="stat-number" id="totalProgress">0%</div>
+                </div>
+            </div>
+            <div class="stat-card glass">
+                <i class="fas fa-check-circle"></i>
+                <div class="stat-info">
+                    <h3>Topics Completed</h3>
+                    <div class="stat-number" id="topicsDone">0</div>
+                    <small id="totalTopics">/ 0</small>
+                </div>
+            </div>
+            <div class="stat-card glass">
+                <i class="fas fa-trophy"></i>
+                <div class="stat-info">
+                    <h3>Avg Mock Score</h3>
+                    <div class="stat-number" id="avgMock">-</div>
+                </div>
+            </div>
+            <div class="stat-card glass">
+                <i class="fas fa-clock"></i>
+                <div class="stat-info">
+                    <h3>Study Hours</h3>
+                    <div class="stat-number" id="totalHours">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="subjects-grid" id="subjectsGrid"></div>
+
+        <div class="bottom-section">
+            <div class="daily-log glass">
+                <div class="section-header">
+                    <i class="fas fa-book-open"></i>
+                    <h2>Daily Study Log</h2>
+                    <button class="add-btn" id="openLogModalBtn"><i class="fas fa-plus"></i> Add Entry</button>
+                </div>
+                <div class="log-list" id="logList"></div>
+            </div>
+
+            <div class="mock-section glass">
+                <div class="section-header">
+                    <i class="fas fa-chart-simple"></i>
+                    <h2>Mock Tests</h2>
+                    <button class="add-btn" id="openMockModalBtn"><i class="fas fa-plus"></i> Add Mock</button>
+                </div>
+                <div class="mock-stats" id="mockStats">
+                    <div class="mini-stat">
+                        <span>Best Score</span>
+                        <strong id="bestMock">-</strong>
+                    </div>
+                    <div class="mini-stat">
+                        <span>Latest</span>
+                        <strong id="latestMock">-</strong>
+                    </div>
+                </div>
+                <div class="mock-table-container">
+                    <table class="mock-table" id="mockTable">
+                        <thead>
+                            <tr><th>Date</th><th>Score</th><th></th></tr>
+                        </thead>
+                        <tbody id="mockTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <i class="fas fa-database"></i> Auto-saves locally · Made for CSEET aspirants
+        </footer>
+    </div>
+
+    <!-- Modal for adding chapters -->
+    <div id="chapterModal" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3><i class="fas fa-pen-alt"></i> Manage Chapters</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div id="modalSubjectName" class="modal-subject"></div>
+            <div class="chapters-list" id="modalChaptersList"></div>
+            <div class="add-chapter">
+                <input type="text" id="newChapterName" placeholder="New chapter name...">
+                <button id="addChapterBtn"><i class="fas fa-plus"></i> Add</button>
+            </div>
+            <div class="modal-footer">
+                <button id="closeModalBtn" class="secondary-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for study log -->
+    <div id="logModal" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-plus"></i> Add Study Session</h3>
+                <span class="close-log">&times;</span>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-calendar"></i> Date</label>
+                <input type="date" id="logDate" class="modal-input">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-book"></i> Subject</label>
+                <select id="logSubject" class="modal-input">
+                    <option value="Business Communication">Business Communication</option>
+                    <option value="Accounting">Accounting</option>
+                    <option value="Law">Law</option>
+                    <option value="Economics">Economics</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-hourglass-half"></i> Hours Studied</label>
+                <input type="number" id="logHours" step="0.5" min="0" placeholder="e.g., 2.5" class="modal-input">
+            </div>
+            <div class="modal-footer">
+                <button id="saveLogBtn" class="primary-btn"><i class="fas fa-save"></i> Save Entry</button>
+                <button id="cancelLogBtn" class="secondary-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for mock test -->
+    <div id="mockModal" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3><i class="fas fa-chart-line"></i> Add Mock Test Score</h3>
+                <span class="close-mock">&times;</span>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-calendar"></i> Date</label>
+                <input type="date" id="mockDate" class="modal-input">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-percent"></i> Score (out of 100)</label>
+                <input type="number" id="mockScore" min="0" max="100" placeholder="e.g., 75" class="modal-input">
+            </div>
+            <div class="modal-footer">
+                <button id="saveMockBtn" class="primary-btn"><i class="fas fa-save"></i> Save Score</button>
+                <button id="cancelMockBtn" class="secondary-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
